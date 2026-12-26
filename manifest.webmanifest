@@ -1,0 +1,21 @@
+{
+  "name": "مخازن بن يحيى للأنظمة",
+  "short_name": "مخازن بن يحيى",
+  "description": "نظام مخازن محلي يعمل دون اتصال بالإنترنت",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#eef1ee",
+  "theme_color": "#0a4636",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
