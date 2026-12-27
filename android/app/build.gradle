@@ -1,0 +1,32 @@
+plugins {
+    id "com.android.application"
+}
+
+android {
+    namespace "com.binyahya.warehouse"
+    compileSdk 35
+
+    defaultConfig {
+        applicationId "com.binyahya.warehouse"
+        minSdk 23
+        targetSdk 35
+        versionCode 1
+        versionName "1.0"
+    }
+}
+
+tasks.register("copyWebApp", Copy) {
+    from(rootProject.projectDir.parentFile) {
+        include "index.html"
+        include "Makhazin-Bin-Yahya-2027 (1).html"
+        include "app.js"
+        include "sw.js"
+        include "manifest.webmanifest"
+        include "icon.svg"
+    }
+    into layout.projectDirectory.dir("src/main/assets")
+}
+
+tasks.named("preBuild").configure {
+    dependsOn("copyWebApp")
+}
