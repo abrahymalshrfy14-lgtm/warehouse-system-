@@ -1,10 +1,10 @@
 {
   "name": "مخازن بن يحيى للأنظمة",
   "short_name": "مخازن بن يحيى",
-  "description": "نظام مخازن محلي يعمل دون اتصال بالإنترنت",
+  "description": "تطبيق مخازن يعمل دون إنترنت ويزامن عند توفره",
   "lang": "ar",
   "dir": "rtl",
-  "start_url": "./index.html",
+  "start_url": "./Makhazin-Bin-Yahya-2027%20(1).html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",

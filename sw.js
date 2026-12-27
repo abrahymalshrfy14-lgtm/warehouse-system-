@@ -1,5 +1,12 @@
-const CACHE_NAME = "binyahya-stock-shell-v1";
-const APP_FILES = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg"];
+const CACHE_NAME = "binyahya-stock-shell-v3";
+const APP_FILES = [
+  "./",
+  "./index.html",
+  "./Makhazin-Bin-Yahya-2027%20(1).html",
+  "./app.js",
+  "./manifest.webmanifest",
+  "./icon.svg"
+];
 
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_FILES)));
