@@ -63,7 +63,7 @@ async function addCust(){if(!can('cust'))return deny();await put('custody',{engi
 async function retCust(id){let x=cust.find(c=>c.id==id);if(!x)return;x.status='returned';await put('custody',x);show('cust')}
 let lastRep=[];
 function report(){lastRep=moves.filter(x=>x.date>=document.getElementById('from').value&&x.date<=document.getElementById('to').value&&(!document.getElementById('rcat').value||x.cat==document.getElementById('rcat').value));let inn=lastRep.filter(x=>x.type=='in'),out=lastRep.filter(x=>x.type=='out');document.getElementById('rout').innerHTML=`<p>حركات ${lastRep.length} | وارد ${inn.reduce((s,x)=>s+x.qty,0)} | صرف ${out.reduce((s,x)=>s+x.qty,0)} | قيمة الصرف ${money(out.reduce((s,x)=>s+x.qty*(x.price||0),0))}</p>`+moveTable(lastRep)}
-function download(name,text,type){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(["\ufeff"+text],{type}));a.download=name;a.click()}
+function download(name,text,type){if(window.AndroidBridge){window.AndroidBridge.saveFile(name,"\ufeff"+text,type);return}let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(["\ufeff"+text],{type}));a.download=name;a.click()}
 function exportCSV(){report();download('تقرير-المخازن.csv','التاريخ,القسم,رقم الصنف,الصنف,النوع,الكمية,الجهة,السعر ر.ي\n'+lastRep.map(x=>[x.date,x.cat,x.itemCode,x.itemName,x.type=='in'?'وارد':x.type=='ret'?'راجع':'صرف',x.qty,x.party,x.price].join(',')).join('\n'),'text/csv')}
 async function backup(){if(!can('backup'))return deny();await load();let audit=await all('audit');download('نسخة-مخازن-بن-يحيى.json',JSON.stringify({items,moves,custody:cust,users,audit},null,2),'application/json')}
 
@@ -100,5 +100,5 @@ async function syncDown(){return syncNow()}
 openDB().then(()=>{window.initLocalSync(db);return showLogin()}).then(()=>{if(navigator.onLine)syncNow().catch(e=>console.warn('تعذر المزامنة الأولية:',e.message))}).catch(e=>{document.getElementById('dbstat').textContent='تعذر فتح قاعدة البيانات المحلية: '+e.message});
 setInterval(()=>{if(navigator.onLine)syncNow().catch(e=>{let m=document.getElementById('syncMsg');if(m)m.textContent='تعذر المزامنة: '+e.message})},30000);
 window.addEventListener('warehouse-sync-complete',()=>{if(curUser){load().then(()=>{if(currentPage=='home')show('home')}).catch(e=>console.warn('تعذر تحديث الواجهة:',e.message))}});
-if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(e=>console.error('تعذر تفعيل التطبيق',e));
+if('serviceWorker'in navigator&&!new URLSearchParams(location.search).has('native'))navigator.serviceWorker.register('./sw.js').catch(e=>console.error('تعذر تفعيل التطبيق',e));
 </script></body></html>
